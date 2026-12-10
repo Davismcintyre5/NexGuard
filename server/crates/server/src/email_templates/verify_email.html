@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify your NexGuard account</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f5; margin: 0; padding: 40px 20px; }
+        .container { background-color: #ffffff; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: bold; color: #111827; margin-bottom: 24px; text-decoration: none; display: inline-block; }
+        h2 { color: #111827; margin-top: 0; }
+        p { color: #4b5563; line-height: 1.6; }
+        .btn { display: inline-block; padding: 12px 24px; background-color: #2563eb; color: #ffffff !important; text-decoration: none; border-radius: 6px; font-weight: 600; margin: 24px 0; }
+        .footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #9ca3af; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{CLIENT_URL}}" class="logo">NexGuard</a>
+        <h2>Welcome to NexGuard</h2>
+        <p>You're almost there! Please verify your email address to activate your account and start your free trial.</p>
+        <div style="text-align: center;">
+            <a href="{{CLIENT_URL}}/verify-email?token={{TOKEN}}" class="btn">Verify Email Address</a>
+        </div>
+        <p>If the button doesn't work, copy and paste this link into your browser:</p>
+        <p style="word-break: break-all; color: #2563eb;">{{CLIENT_URL}}/verify-email?token={{TOKEN}}</p>
+        <p>If you didn't create an account, you can safely ignore this email.</p>
+    </div>
+    <div class="footer">
+        &copy; 2026 NexGuard. All rights reserved.
+    </div>
+</body>
+</html>

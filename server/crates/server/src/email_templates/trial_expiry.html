@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your NexGuard trial is ending</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f5; margin: 0; padding: 40px 20px; }
+        .container { background-color: #ffffff; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: bold; color: #111827; margin-bottom: 24px; text-decoration: none; display: inline-block; }
+        h2 { color: #111827; margin-top: 0; }
+        p { color: #4b5563; line-height: 1.6; }
+        .alert-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 16px; margin: 24px 0; color: #991b1b; border-radius: 0 4px 4px 0; }
+        .btn { display: inline-block; padding: 12px 24px; background-color: #2563eb; color: #ffffff !important; text-decoration: none; border-radius: 6px; font-weight: 600; margin: 24px 0; }
+        .footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #9ca3af; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{CLIENT_URL}}" class="logo">NexGuard</a>
+        <h2>Your trial is ending soon</h2>
+        
+        <div class="alert-box">
+            <strong>Action required:</strong> Your free trial will expire in <strong>{{DAYS_LEFT}} days</strong>.
+        </div>
+
+        <p>To keep your devices protected with Antivirus, Firewall, and VPN, please upgrade to a paid plan.</p>
+        <p>If you do not upgrade, your account will be restricted to free features once the trial expires.</p>
+        
+        <div style="text-align: center;">
+            <a href="{{CLIENT_URL}}/app/subscription" class="btn">Upgrade Now</a>
+        </div>
+        
+        <p>Thank you for choosing NexGuard.</p>
+    </div>
+    <div class="footer">
+        &copy; 2026 NexGuard. All rights reserved.
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Payment Received</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f4f4f5; margin: 0; padding: 40px 20px; }
+        .container { background-color: #ffffff; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: bold; color: #111827; margin-bottom: 24px; text-decoration: none; display: inline-block; }
+        h2 { color: #111827; margin-top: 0; }
+        p { color: #4b5563; line-height: 1.6; }
+        .receipt { background-color: #f9fafb; padding: 20px; border-radius: 6px; margin: 24px 0; border: 1px solid #e5e7eb; }
+        .receipt-row { display: flex; justify-content: space-between; margin-bottom: 8px; color: #4b5563; }
+        .receipt-total { font-weight: bold; color: #111827; border-top: 1px solid #e5e7eb; padding-top: 8px; margin-top: 8px; }
+        .footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #9ca3af; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{CLIENT_URL}}" class="logo">NexGuard</a>
+        <h2>Payment Received</h2>
+        <p>Thank you for your payment. Your subscription has been renewed successfully.</p>
+        
+        <div class="receipt">
+            <div class="receipt-row">
+                <span>Amount Paid:</span>
+                <span><strong>{{AMOUNT}}</strong></span>
+            </div>
+            <div class="receipt-row">
+                <span>Payment Method:</span>
+                <span>{{PROVIDER}}</span>
+            </div>
+            <div class="receipt-row">
+                <span>Transaction ID:</span>
+                <span>{{TRANSACTION_ID}}</span>
+            </div>
+            <div class="receipt-row receipt-total">
+                <span>Next Billing Date:</span>
+                <span>{{NEXT_BILLING_DATE}}</span>
+            </div>
+        </div>
+
+        <p>You can view your billing history and manage your payment methods in the dashboard.</p>
+    </div>
+    <div class="footer">
+        &copy; 2026 NexGuard. All rights reserved.
+    </div>
+</body>
+</html>
