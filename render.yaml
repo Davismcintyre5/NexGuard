@@ -1,0 +1,88 @@
+services:
+  - type: web
+    name: nexguard-server
+    env: rust
+    rootDir: server
+    region: frankfurt # Change to your closest region (oregon, ohio, singapore, frankfurt)
+    plan: free       # <--- SET TO FREE
+    buildCommand: cargo build --release -p nexguard-server
+    startCommand: ./target/release/nexguard-server
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - server/**
+    envVars:
+      # --- RUNTIME ---
+      - key: RUST_LOG
+        value: info
+      - key: APP_ENV
+        value: production
+      - key: APP_BASE_URL
+        value: https://nexguard-server.onrender.com # UPDATE THIS with your actual Render URL
+      
+      # --- CORS / FRONTEND URLS ---
+      - key: CLIENT_URL
+        value: https://app.nexguard.io # UPDATE THIS with your frontend URL
+      - key: ADMIN_URL
+        value: https://admin.nexguard.io # UPDATE THIS with your admin URL
+      
+      # --- DATABASE (Neon) ---
+      - key: DATABASE_URL
+        sync: false # Prompts you to paste your Neon connection string securely in the Render dashboard
+      
+      # --- AUTH ---
+      - key: JWT_SECRET
+        generateValue: true # Render auto-generates a secure 128-char random string
+      
+      # --- HDM BRIDGE (Email/SMS) ---
+      - key: HDM_API_KEY
+        sync: false
+      - key: HDM_API_URL
+        value: https://bridgeapi.hdm.co.ke/api
+      - key: HDM_FROM_EMAIL
+        value: notifications@nexguard.io
+      - key: HDM_FROM_NAME
+        value: NexGuard
+      - key: HDM_SMS_ENABLED
+        value: "false"
+      - key: HDM_SENDER_ID
+        value: NexGuard
+      
+      # --- STRIPE ---
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_ID_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_ID_ANNUAL
+        sync: false
+      
+      # --- M-PESA (Daraja) ---
+      - key: MPESA_ENV
+        value: production
+      - key: MPESA_BASE_URL
+        value: https://api.safaricom.co.ke
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_SHORTCODE
+        value: "4061851"
+      - key: MPESA_TILL_NUMBER
+        value: "1753146"
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_URL
+        value: https://nexguard-server.onrender.com/webhooks/mpesa # UPDATE THIS with your actual Render URL
+      - key: MPESA_TRANSACTION_TYPE
+        value: CustomerBuyGoodsOnline
+      
+      # --- KEEP ALIVE ---
+      - key: KEEP_ALIVE_ENABLED
+        value: "true" # Keeps the free tier awake to avoid 1-minute cold starts
+      - key: KEEP_ALIVE_VERBOSE
+        value: "false"
