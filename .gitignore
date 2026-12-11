@@ -27,3 +27,32 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# ============================================
+# RUST / SQLX SPECIFIC
+# ============================================
+
+# DO NOT IGNORE .sqlx folder (required for offline builds)
+!.sqlx/
+
+# Ignore SQLx query cache generation temp files (if any)
+*.sqlx.tmp
+
+# Keep Cargo.lock for reproducible builds (do not ignore)
+!Cargo.lock
+
+# ============================================
+# RENDER SPECIFIC
+# ============================================
+
+# Ignore Render CLI local config (if you use it)
+render.yaml.bak
+
+# ============================================
+# DATABASE
+# ============================================
+
+# Ignore local database dumps (if any)
+*.dump
+*.sql.gz
+!migrations/*.sql

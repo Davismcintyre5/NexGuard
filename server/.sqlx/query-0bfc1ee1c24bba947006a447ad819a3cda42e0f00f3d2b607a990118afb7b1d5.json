@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE downloads SET is_enabled = NOT is_enabled WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0bfc1ee1c24bba947006a447ad819a3cda42e0f00f3d2b607a990118afb7b1d5"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE subscriptions \n        SET status = 'expired', updated_at = NOW()\n        WHERE status = 'trialing' \n          AND trial_expires_at <= NOW()\n        RETURNING user_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f486eea70ff9fcc9b6d8e9f949590ed5cedd9ba1d587f19741b4eef22a121e45"
+}

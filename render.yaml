@@ -3,8 +3,8 @@ services:
     name: nexguard-server
     env: rust
     rootDir: server
-    region: frankfurt # Change to your closest region (oregon, ohio, singapore, frankfurt)
-    plan: free       # <--- SET TO FREE
+    region: frankfurt
+    plan: free
     buildCommand: cargo build --release -p nexguard-server
     startCommand: ./target/release/nexguard-server
     healthCheckPath: /health
@@ -13,27 +13,31 @@ services:
       paths:
         - server/**
     envVars:
+      # --- RUST / SQLX ---
+      - key: SQLX_OFFLINE
+        value: "true"  # <--- CRITICAL: Tells the build to use the .sqlx cache
+        
       # --- RUNTIME ---
       - key: RUST_LOG
         value: info
       - key: APP_ENV
         value: production
       - key: APP_BASE_URL
-        value: https://nexguardapi.hdm.co.ke # UPDATE THIS with your actual Render URL
+        value: https://nexguardapi.hdm.co.ke
       
       # --- CORS / FRONTEND URLS ---
       - key: CLIENT_URL
-        value: https://app.nexguard.io # UPDATE THIS with your frontend URL
+        value: https://app.nexguard.io # (Make sure this is correct)
       - key: ADMIN_URL
-        value: https://admin.hdm.co.ke # UPDATE THIS with your admin URL
+        value: https://admin.hdm.co.ke
       
       # --- DATABASE (Neon) ---
       - key: DATABASE_URL
-        sync: false # Prompts you to paste your Neon connection string securely in the Render dashboard
+        sync: false
       
       # --- AUTH ---
       - key: JWT_SECRET
-        generateValue: true # Render auto-generates a secure 128-char random string
+        generateValue: true
       
       # --- HDM BRIDGE (Email/SMS) ---
       - key: HDM_API_KEY
@@ -77,12 +81,12 @@ services:
       - key: MPESA_PASSKEY
         sync: false
       - key: MPESA_CALLBACK_URL
-        value: https://nexguardapi.hdm.co.ke/webhooks/mpesa # UPDATE THIS with your actual Render URL
+        value: https://nexguardapi.hdm.co.ke/webhooks/mpesa
       - key: MPESA_TRANSACTION_TYPE
         value: CustomerBuyGoodsOnline
       
       # --- KEEP ALIVE ---
       - key: KEEP_ALIVE_ENABLED
-        value: "true" # Keeps the free tier awake to avoid 1-minute cold starts
+        value: "true"
       - key: KEEP_ALIVE_VERBOSE
         value: "false"

@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT \n            u.id, u.email, u.is_admin, u.is_verified, u.created_at,\n            s.status as \"sub_status?\", \n            pl.name as \"plan_name?\"\n        FROM users u\n        LEFT JOIN subscriptions s ON u.id = s.user_id\n        LEFT JOIN plans pl ON s.plan_id = pl.id\n        ORDER BY u.created_at DESC\n        LIMIT 100\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "email",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_admin",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "is_verified",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "sub_status?",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "plan_name?",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a65ff1b9298a4ec645ce616dcbbbfcaa39c34cfd92e72d5c0eeba0d5e29ca802"
+}

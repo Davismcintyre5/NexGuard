@@ -1,9 +1,0 @@
-# Rust build artifacts
-/target/
-
-# Local environment and runtime files
-.env
-.env.*
-!.env.example
-!.env.sample
-*.log

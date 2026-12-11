@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO legal_documents (slug, title, content, version, is_published)\n        VALUES ($1, $2, $3, $4, $5)\n        ON CONFLICT (slug) DO UPDATE \n        SET title = EXCLUDED.title, \n            content = EXCLUDED.content, \n            version = EXCLUDED.version, \n            is_published = EXCLUDED.is_published,\n            updated_at = NOW()\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "dbe2f8bc74f8f7adaf9ed2b0f5ab8d1d364fc913d2a74e2117d76d6ed393b3cf"
+}
