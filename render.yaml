@@ -19,13 +19,13 @@ services:
       - key: APP_ENV
         value: production
       - key: APP_BASE_URL
-        value: https://nexguard-server.onrender.com # UPDATE THIS with your actual Render URL
+        value: https://nexguardapi.hdm.co.ke # UPDATE THIS with your actual Render URL
       
       # --- CORS / FRONTEND URLS ---
       - key: CLIENT_URL
         value: https://app.nexguard.io # UPDATE THIS with your frontend URL
       - key: ADMIN_URL
-        value: https://admin.nexguard.io # UPDATE THIS with your admin URL
+        value: https://admin.hdm.co.ke # UPDATE THIS with your admin URL
       
       # --- DATABASE (Neon) ---
       - key: DATABASE_URL
@@ -77,7 +77,7 @@ services:
       - key: MPESA_PASSKEY
         sync: false
       - key: MPESA_CALLBACK_URL
-        value: https://nexguard-server.onrender.com/webhooks/mpesa # UPDATE THIS with your actual Render URL
+        value: https://nexguardapi.hdm.co.ke/webhooks/mpesa # UPDATE THIS with your actual Render URL
       - key: MPESA_TRANSACTION_TYPE
         value: CustomerBuyGoodsOnline
       
