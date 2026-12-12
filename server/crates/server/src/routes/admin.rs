@@ -63,7 +63,12 @@ pub async fn get_health(
     let db_start = std::time::Instant::now();
     let db_ok = sqlx::query("SELECT 1").execute(&state.db).await.is_ok();
     let db_ping = db_start.elapsed().as_millis();
-    let db_name = state.config.database_url.split('/').last().unwrap_or("nexguard");
+    
+    // --- FIX: Clean DB name (strip ?sslmode=require) ---
+    let db_name = state.config.database_url.split('/').last().unwrap_or("nexguard").split('?').next().unwrap_or("nexguard");
+    
+    // --- FIX: Extract actual DB Host from connection string ---
+    let db_host = state.config.database_url.split('@').nth(1).unwrap_or("localhost:5432").split('/').next().unwrap_or("localhost:5432");
     
     let table_count = sqlx::query!("SELECT COUNT(*) as count FROM information_schema.tables WHERE table_schema = 'public'")
         .fetch_one(&state.db).await.map(|r| r.count.unwrap_or(0)).unwrap_or(0);
@@ -83,6 +88,9 @@ pub async fn get_health(
 
     let client_url = if state.config.client_url.is_empty() { "http://localhost:3000".to_string() } else { state.config.client_url.clone() };
     let admin_url = if state.config.admin_url.is_empty() { "http://localhost:3001".to_string() } else { state.config.admin_url.clone() };
+    
+    // --- FIX: Use APP_BASE_URL from env ---
+    let app_url = std::env::var("APP_BASE_URL").unwrap_or_else(|_| format!("http://localhost:{}", state.config.port));
 
     (StatusCode::OK, Json(json!({
         "status": if db_ok { "healthy" } else { "degraded" },
@@ -90,7 +98,7 @@ pub async fn get_health(
         "version": { "name": env!("CARGO_PKG_NAME"), "version": env!("CARGO_PKG_VERSION") },
         "server": {
             "status": "up",
-            "url": format!("http://localhost:{}", state.config.port),
+            "url": app_url, // Fixed
             "node": format!("{} | {}", rustc_version, cargo_version), 
             "env": std::env::var("APP_ENV").unwrap_or_else(|_| "development".into()),
             "platformFull": System::long_os_version().unwrap_or_else(|| "Unknown".into()),
@@ -107,8 +115,8 @@ pub async fn get_health(
         "database": {
             "status": if db_ok { "up" } else { "down" },
             "pingMs": db_ping,
-            "database": db_name,
-            "host": "localhost:5432",
+            "database": db_name, // Fixed
+            "host": db_host,     // Fixed
             "collections": table_count,
             "documents": users_count + threats_count
         },
