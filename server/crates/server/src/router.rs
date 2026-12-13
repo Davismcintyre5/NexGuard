@@ -6,7 +6,9 @@ use tower_http::trace::TraceLayer;
 
 use crate::{
     middleware::cors::build_cors,
-    routes::{admin, auth, health, keys, protect, subscription, webhooks, support, telemetry},
+    routes::{
+        admin, auth, health, keys, protect, public, subscription, support, telemetry, webhooks,
+    },
     state::AppState,
 };
 
@@ -17,13 +19,14 @@ pub fn build_router(state: AppState) -> Router {
         // Root & Public Routes
         .route("/", get(health::root_info))
         .route("/health", get(health::health_check))
+        .route("/api/config", get(public::get_app_config)) // <-- Public config (plans, legal, downloads)
+        .route("/api/support", get(support::api_info))
         .route("/api/auth/signup", post(auth::signup))
         .route("/api/auth/login", post(auth::login))
         .route("/api/auth/verify", post(auth::verify_email))
         .route("/api/auth/refresh", post(auth::refresh))
         .route("/api/auth/forgot-password", post(auth::forgot_password))
         .route("/api/auth/reset-password", post(auth::reset_password))
-        .route("/api/support", get(support::api_info))
 
         // Webhooks
         .route("/webhooks/stripe", post(webhooks::stripe_webhook))
@@ -48,7 +51,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/admin/payments", get(admin::list_payments))
         .route("/admin/payments/:id", delete(admin::delete_payment))
 
-        // Admin Downloads (NEW)
+        // Admin Downloads
         .route("/admin/downloads", get(admin::list_downloads).post(admin::create_download))
         .route("/admin/downloads/:id", put(admin::update_download).delete(admin::delete_download))
         .route("/admin/downloads/:id/toggle", put(admin::toggle_download))
