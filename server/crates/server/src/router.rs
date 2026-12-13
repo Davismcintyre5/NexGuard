@@ -15,7 +15,7 @@ pub fn build_router(state: AppState) -> Router {
 
     Router::new()
         // Root & Public Routes
-        .route("/", get(health::root_info)) // <-- NEW
+        .route("/", get(health::root_info))
         .route("/health", get(health::health_check))
         .route("/api/auth/signup", post(auth::signup))
         .route("/api/auth/login", post(auth::login))
@@ -24,7 +24,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/auth/forgot-password", post(auth::forgot_password))
         .route("/api/auth/reset-password", post(auth::reset_password))
         .route("/api/support", get(support::api_info))
-        
+
         // Webhooks
         .route("/webhooks/stripe", post(webhooks::stripe_webhook))
         .route("/webhooks/mpesa", post(webhooks::mpesa_callback))
@@ -46,13 +46,20 @@ pub fn build_router(state: AppState) -> Router {
         .route("/admin/keys", get(admin::list_all_keys))
         .route("/admin/threats", get(admin::list_threats))
         .route("/admin/payments", get(admin::list_payments))
+        .route("/admin/payments/:id", delete(admin::delete_payment))
+
+        // Admin Downloads (NEW)
+        .route("/admin/downloads", get(admin::list_downloads).post(admin::create_download))
+        .route("/admin/downloads/:id", put(admin::update_download).delete(admin::delete_download))
+        .route("/admin/downloads/:id/toggle", put(admin::toggle_download))
 
         // Admin Settings
         .route("/admin/settings", get(admin::get_settings).put(admin::update_settings))
 
         // Admin Plans
         .route("/admin/plans", get(admin::list_plans).post(admin::create_plan))
-        .route("/admin/plans/:id", put(admin::toggle_plan))
+        .route("/admin/plans/:id", put(admin::update_plan).delete(admin::delete_plan))
+        .route("/admin/plans/:id/toggle", put(admin::toggle_plan))
 
         // Admin Legal
         .route("/admin/legal", get(admin::list_legal).post(admin::upsert_legal))
