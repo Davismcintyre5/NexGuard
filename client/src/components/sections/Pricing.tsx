@@ -12,7 +12,7 @@ export default function Pricing() {
   ].filter(Boolean);
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-16">
+    <section id="pricing" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-16">
       <div className="mb-8 text-center">
         <h2 className="text-3xl font-bold">Simple pricing</h2>
         <p className="mt-2 text-slate-400">Start free, upgrade when you grow.</p>

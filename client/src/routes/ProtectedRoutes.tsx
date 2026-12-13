@@ -11,6 +11,7 @@ import CheckoutReturn from '../pages/app/CheckoutReturn';
 import Threats from '../pages/app/Threats';
 import DeveloperSupport from '../pages/app/DeveloperSupport';
 import Spinner from '../components/ui/Spinner';
+import NotFound from '../pages/public/NotFound';
 
 function Guard() {
   const { user, loading } = useAuth();
@@ -33,6 +34,7 @@ export default function ProtectedRoutes() {
           <Route path="downloads" element={<Downloads />} />
           <Route path="account" element={<Account />} />
           <Route path="checkout" element={<CheckoutReturn />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
     </Routes>
