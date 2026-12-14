@@ -3,22 +3,10 @@ use tower_http::cors::CorsLayer;
 use crate::config::Config;
 
 pub fn build_cors(config: &Config) -> CorsLayer {
-    let mut origins = vec![
-        // Hardcoded fallbacks for local development to prevent CORS issues
-        "http://localhost:3000".parse::<HeaderValue>().unwrap(),
-        "http://localhost:3001".parse::<HeaderValue>().unwrap(),
-        "http://127.0.0.1:3000".parse::<HeaderValue>().unwrap(),
-        "http://127.0.0.1:3001".parse::<HeaderValue>().unwrap(),
-    ];
+    let mut origins = vec![];
 
-    // Add the .env URLs just in case they differ (e.g., in production)
-    if let Ok(origin) = config.client_url.parse::<HeaderValue>() {
-        if !origins.contains(&origin) {
-            origins.push(origin);
-        }
-    }
-    if let Ok(origin) = config.admin_url.parse::<HeaderValue>() {
-        if !origins.contains(&origin) {
+    for url in config.cors_origins.split(',') {
+        if let Ok(origin) = url.trim().parse::<HeaderValue>() {
             origins.push(origin);
         }
     }
