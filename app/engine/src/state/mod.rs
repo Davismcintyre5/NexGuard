@@ -2,35 +2,48 @@ pub mod store;
 pub mod keychain;
 
 use sqlx::SqlitePool;
-use tracing::{info, error};
+use tracing::info;
+use std::sync::Arc;
+use tokio::sync::RwLock;
 use crate::config::EngineConfig;
 use crate::error::EngineError;
+
+#[derive(Clone, Debug, Default)]
+pub struct ScanState {
+    pub scanning: bool,
+    pub current_file: String,
+    pub files_scanned: u64,
+    pub threats_found: u64,
+    pub percent_complete: f32,
+    pub finished: bool,
+    pub last_threats: u64,
+}
 
 pub struct EngineState {
     pub config: EngineConfig,
     pub db: SqlitePool,
     pub ipc_token: Option<String>,
     
-    // Feature toggles
     pub av_enabled: bool,
     pub firewall_enabled: bool,
     pub vpn_connected: bool,
+    
+    pub scan_state: Arc<RwLock<ScanState>>,
 }
 
 impl EngineState {
     pub async fn new(config: &EngineConfig) -> Result<Self, EngineError> {
         info!("Initializing Engine State...");
 
-        // 1. Initialize SQLite Database
-        let db = store::init_db(&config.db_path).await?;
+        let db = store::init_db(&config.db_path).await
+            .map_err(EngineError::Database)?;
 
-        // 2. Retrieve or generate IPC Auth Token
-        let ipc_token = keychain::get_or_create_token().await?;
+        let ipc_token = keychain::get_or_create_token().await
+            .map_err(EngineError::Crypto)?;
 
-        // 3. Initialize directories
         if !config.quarantine_dir.exists() {
             std::fs::create_dir_all(&config.quarantine_dir)
-                .map_err(|e| EngineError::Io(e))?;
+                .map_err(EngineError::Io)?;
         }
 
         info!("Engine State initialized successfully.");
@@ -42,10 +55,10 @@ impl EngineState {
             av_enabled: true,
             firewall_enabled: true,
             vpn_connected: false,
+            scan_state: Arc::new(RwLock::new(ScanState::default())),
         })
     }
 
-    /// Helper to update the local signature database when a new feed arrives
     pub async fn update_signature_db(&mut self, hashes: Vec<String>, _rules: Vec<String>) -> Result<(), String> {
         info!("Updating signature DB with {} new hashes...", hashes.len());
         store::save_signatures(&self.db, hashes).await.map_err(|e| e.to_string())

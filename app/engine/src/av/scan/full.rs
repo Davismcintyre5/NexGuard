@@ -1,4 +1,3 @@
-use std::path::PathBuf;
 use tracing::info;
 use crate::av::scan::ScanProgress;
 use crate::av::engine::signature::SignatureEngine;
@@ -9,7 +8,6 @@ pub async fn run(signature_engine: &SignatureEngine, mut on_progress: impl FnMut
     let mut threats_found = 0;
     let mut files_scanned = 0;
 
-    // On Windows, scan C:\. On Unix, scan /
     let root = if cfg!(target_os = "windows") { "C:\\" } else { "/" };
 
     for entry in WalkDir::new(root).into_iter().filter_map(|e| e.ok()) {
@@ -21,13 +19,12 @@ pub async fn run(signature_engine: &SignatureEngine, mut on_progress: impl FnMut
                 threats_found += 1;
             }
 
-            // Update progress every 100 files to avoid UI lag
             if files_scanned % 100 == 0 {
                 on_progress(ScanProgress {
                     current_file: path.to_string_lossy().to_string(),
                     files_scanned,
                     threats_found,
-                    percent_complete: 10.0, // Needs real calculation based on total size
+                    percent_complete: 10.0,
                 });
             }
         }

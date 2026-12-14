@@ -1,33 +1,31 @@
-use tokio::net::UnixListener;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use std::sync::Arc;
 use tokio::sync::RwLock;
 use tracing::{info, error};
 use crate::state::EngineState;
-use crate::ipc::{IpcRequest, IpcResponse, handlers};
+use crate::ipc::{IpcRequest, handlers};
+
+#[cfg(unix)]
+use tokio::net::UnixListener;
 
 #[cfg(target_os = "windows")]
 use tokio::net::windows::named_pipe::ServerOptions;
 
 pub async fn run(state: Arc<RwLock<EngineState>>) -> Result<(), String> {
-    #[cfg(target_os = "unix")]
+    #[cfg(unix)]
     return run_unix(state).await;
     
     #[cfg(target_os = "windows")]
     return run_windows(state).await;
 }
 
-// ---------------------------------------------------------
-// UNIX DOMAIN SOCKET (macOS / Linux)
-// ---------------------------------------------------------
-#[cfg(target_os = "unix")]
+#[cfg(unix)]
 async fn run_unix(state: Arc<RwLock<EngineState>>) -> Result<(), String> {
     let socket_path = {
         let st = state.read().await;
         st.config.socket_path.clone()
     };
 
-    // Remove stale socket if it exists
     if std::path::Path::new(&socket_path).exists() {
         let _ = std::fs::remove_file(&socket_path);
     }
@@ -60,9 +58,6 @@ async fn run_unix(state: Arc<RwLock<EngineState>>) -> Result<(), String> {
     }
 }
 
-// ---------------------------------------------------------
-// NAMED PIPE (Windows)
-// ---------------------------------------------------------
 #[cfg(target_os = "windows")]
 async fn run_windows(state: Arc<RwLock<EngineState>>) -> Result<(), String> {
     let pipe_name = {

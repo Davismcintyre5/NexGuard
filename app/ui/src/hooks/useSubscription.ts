@@ -1,22 +1,43 @@
-import { useState, useEffect } from "react";
-import { api } from "../api/axios";
+import { AxiosError } from "axios";
+import { useCallback, useEffect, useState } from "react";
+import { subscriptionApi } from "../api/app/subscription";
 
 interface Subscription {
-  status: "trialing" | "active" | "expired" | "canceled";
+  status: string;
+  trial_expires_at: string | null;
   days_remaining: number;
-  plan_name?: string;
+  provider: string | null;
+  plan_id: string | null;
+  plan_name: string | null;
 }
 
 export function useSubscription() {
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    api.get("/api/subscription/status")
-      .then(res => setSubscription(res.data))
-      .catch(() => setSubscription(null))
-      .finally(() => setLoading(false));
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await subscriptionApi.status();
+      setSubscription(response.data);
+      return response.data as Subscription;
+    } catch (requestError) {
+      const message =
+        (requestError as AxiosError<{ error?: string }>).response?.data?.error ||
+        "Unable to load subscription";
+      setError(message);
+      setSubscription(null);
+      return null;
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  return { subscription, loading };
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  return { subscription, loading, error, refresh };
 }

@@ -23,8 +23,10 @@ pub fn verify_feed_manifest(manifest: &FeedManifest) -> bool {
     };
 
     // 2. The payload the server signed is the manifest without the signature field
+    // Note: FeedManifest now derives Clone, so this clones the struct, not the reference.
     let mut manifest_clone = manifest.clone();
     manifest_clone.signature = String::new();
+    
     let payload = match serde_json::to_vec(&manifest_clone) {
         Ok(p) => p,
         Err(_) => return false,

@@ -1,0 +1,36 @@
+error[E0583]: file not found for module `quick`
+ --> engine\src\av\mod.rs:1:1
+error[E0583]: file not found for module `full`
+ --> engine\src\av\mod.rs:2:1
+error[E0583]: file not found for module `custom`
+ --> engine\src\av\mod.rs:3:1
+error[E0583]: file not found for module `realtime`
+ --> engine\src\av\mod.rs:4:1
+error[E0583]: file not found for module `memory`
+ --> engine\src\av\mod.rs:5:1
+error[E0583]: file not found for module `boot`
+ --> engine\src\av\mod.rs:6:1
+error[E0583]: file not found for module `scheduled`
+ --> engine\src\av\mod.rs:7:1
+error[E0433]: cannot find `engine` in `av`
+ --> engine\src\ipc\handlers.rs:6:16
+error[E0432]: unresolved import `crate::av::scan`
+ --> engine\src\ipc\handlers.rs:5:16
+ --> engine\src\ipc\server.rs:4:21
+ --> engine\src\ipc\handlers.rs:7:5
+ --> engine\src\state\mod.rs:5:21
+ --> engine\src\vpn\tunnel\routing.rs:2:21
+ --> engine\src\vpn\crypto\cipher.rs:5:22
+ --> engine\src\vpn\client\connect.rs:1:21
+ --> engine\src\vpn\client\autoconnect.rs:1:15
+ --> engine\src\vpn\servers\registry.rs:3:21
+ --> engine\src\feed\apply.rs:3:12
+  --> engine\src\vpn\crypto\cipher.rs:18:28
+  --> engine\src\vpn\crypto\cipher.rs:29:28
+ --> engine\src\feed\apply.rs:3:20
+  --> engine\src\vpn\tunnel\tun.rs:19:9
+  --> engine\Cargo.toml:31:1
+  --> engine\Cargo.toml:13:1
+  --> engine\Cargo.toml:44:1
+  --> engine\Cargo.toml:41:1
+  --> engine\Cargo.toml:61:1

@@ -11,6 +11,6 @@ use std::path::PathBuf;
 pub struct Threat {
     pub file_path: PathBuf,
     pub threat_name: String,
-    pub severity: String, // "low", "medium", "high", "critical"
+    pub severity: String,
     pub action_taken: String,
 }

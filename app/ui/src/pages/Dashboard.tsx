@@ -4,9 +4,11 @@ import { TrialBanner } from "../components/app/TrialBanner";
 import { useEngine } from "../context/EngineContext";
 import { Flame, Globe } from "lucide-react";
 import { Badge } from "../components/ui/Badge";
+import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
   const { status } = useEngine();
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-6">
@@ -55,11 +57,19 @@ export default function Dashboard() {
         <div className="rounded-xl border border-dark-700 bg-dark-800 p-6">
           <h3 className="text-lg font-semibold text-white mb-4">Quick Actions</h3>
           <div className="space-y-3">
-            <button className="flex w-full items-center gap-3 rounded-lg border border-dark-700 bg-dark-900 p-3 hover:bg-dark-800 transition-colors">
+            <button
+              type="button"
+              onClick={() => navigate("/firewall")}
+              className="flex w-full items-center gap-3 rounded-lg border border-dark-700 bg-dark-900 p-3 hover:bg-dark-800 transition-colors"
+            >
               <Flame className="h-5 w-5 text-brand-500" />
               <span className="text-sm font-medium text-white">Open Firewall Rules</span>
             </button>
-            <button className="flex w-full items-center gap-3 rounded-lg border border-dark-700 bg-dark-900 p-3 hover:bg-dark-800 transition-colors">
+            <button
+              type="button"
+              onClick={() => navigate("/vpn")}
+              className="flex w-full items-center gap-3 rounded-lg border border-dark-700 bg-dark-900 p-3 hover:bg-dark-800 transition-colors"
+            >
               <Globe className="h-5 w-5 text-brand-500" />
               <span className="text-sm font-medium text-white">Connect VPN</span>
             </button>

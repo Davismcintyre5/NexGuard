@@ -6,20 +6,19 @@ authors = ["Davis Okoth <info@hdm.co.ke>"]
 edition = "2021"
 
 [dependencies]
-# Shared types
 nexguard-core = { path = "../core" }
 
 # Async runtime
 tokio = { version = "1.36", features = ["full"] }
 futures = "0.3"
 
-# IPC (Named Pipes on Windows, Unix Domain Sockets on Linux/macOS)
+# IPC
 tokio-util = { version = "0.7", features = ["codec"] }
 bytes = "1.5"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
-# Local Database (SQLite) for scan history, quarantine, and offline queues
+# Local DB
 sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "chrono", "uuid"] }
 
 # Logging
@@ -27,26 +26,44 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 tracing-appender = "0.2"
 
-# Cryptography (for signature verification and quarantine encryption)
+# Crypto
 ed25519-dalek = { version = "2.1", features = ["rand_core"] }
 aes-gcm = "0.10"
 rand = "0.8"
 sha2 = "0.10"
 hex = "0.4"
+base64 = "0.21"
 
-# HTTP Client (for fetching feeds and sending telemetry)
+# HTTP Client
 reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
 
-# OS Service integration
-windows-service = { version = "0.7", features = ["tokio"] } # Windows only
-# For Linux/macOS systemd/launchd, we will use standard std::process
+# OS & System
+sysinfo = "0.30"
+dirs = "5.0"
+keyring = "2.3"
+notify = "6.1"
+netstat2 = "0.9"
+uuid = { version = "1.7", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+walkdir = "2.5"
+thiserror = "1.0"
 
-# YARA Integration (C++ FFI) - Only compile if the feature is enabled
+# VPN & Networking
+tun = "0.6"
+x25519-dalek = { version = "2.0", features = ["static_secrets"] }
+chacha20poly1305 = "0.10"
+
+# YARA (optional)
 yara-x = { version = "0.9", optional = true }
+
+# Platform specific
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.7"
+windows = { version = "0.52", features = ["Win32_Foundation", "Win32_NetworkManagement_WindowsFilteringPlatform", "Win32_Security"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+libc = "0.2"
 
 [features]
 default = []
 yara = ["dep:yara-x"]
-
-[target.'cfg(windows)'.dependencies]
-windows = { version = "0.52", features = ["Win32_Foundation", "Win32_NetworkManagement_WindowsFilteringPlatform", "Win32_Security"] }

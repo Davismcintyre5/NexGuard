@@ -38,7 +38,20 @@ export const EngineAPI = {
 
   // Antivirus
   startScan: (scanType: "quick" | "full" | "custom", paths?: string[]) => 
-    callEngine<{ threats_found: number }>("start_scan", { scan_type: scanType, paths }),
+    callEngine<{ status: string }>("start_scan", { 
+      scan_type: scanType, 
+      target_paths: paths || null 
+    }),
+
+  getScanStatus: () => callEngine<{
+    scanning: boolean;
+    finished: boolean;
+    current_file: string;
+    files_scanned: number;
+    threats_found: number;
+    percent_complete: number;
+    last_threats: number;
+  }>("get_scan_status"),
   
   toggleAV: (enabled: boolean) => 
     callEngine<{ av_enabled: boolean }>("toggle_av"),
@@ -51,17 +64,17 @@ export const EngineAPI = {
     callEngine<{ firewall_enabled: boolean }>("toggle_firewall"),
 
   setFirewallProfile: (profile: "home" | "public" | "custom") => 
-    callEngine<{ message: string }>("set_firewall_profile", { profile }),
+    callEngine<{ profile: string }>("set_firewall_profile", { profile }),
 
   getConnections: () => 
     callEngine<{ connections: any[] }>("get_active_connections"),
 
   // VPN
   connectVPN: (serverId: string) => 
-    callEngine<{ message: string }>("vpn_connect", { server_id: serverId }),
+    callEngine<{ connected: boolean }>("vpn_connect", { server_id: serverId }),
 
   disconnectVPN: () => 
-    callEngine<{ message: string }>("vpn_disconnect"),
+    callEngine<{ connected: boolean }>("vpn_disconnect"),
 
   getVPNStatus: () => 
     callEngine<{ connected: boolean; ip: string | null }>("vpn_get_status"),

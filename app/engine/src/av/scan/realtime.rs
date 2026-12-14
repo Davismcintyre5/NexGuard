@@ -12,7 +12,6 @@ pub fn start_watcher(state: Arc<RwLock<EngineState>>) {
     let (tx, rx) = channel();
     let mut watcher = notify::recommended_watcher(tx).expect("Failed to create watcher");
     
-    // Watch common folders
     if let Some(download_dir) = dirs::download_dir() {
         let _ = watcher.watch(&download_dir, RecursiveMode::Recursive);
     }
@@ -32,7 +31,7 @@ pub fn start_watcher(state: Arc<RwLock<EngineState>>) {
                                     let engine = SignatureEngine::new();
                                     if let Some(threat) = engine.scan_file(&path).await {
                                         error!("REAL-TIME THREAT DETECTED: {:?}", threat);
-                                        let mut st = state_clone.write().await;
+                                        let st = state_clone.write().await;
                                         let _ = crate::av::remediation::quarantine::quarantine_file(
                                             &threat.file_path, 
                                             &st.config.quarantine_dir
@@ -48,3 +47,5 @@ pub fn start_watcher(state: Arc<RwLock<EngineState>>) {
         }
     });
 }
+
+pub async fn noop() {}

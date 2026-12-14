@@ -1,10 +1,56 @@
-import axios from "axios";
+import axios, {
+  AxiosError,
+  AxiosHeaders,
+  type AxiosAdapter,
+  type AxiosResponse,
+} from "axios";
+import { fetch as tauriFetch } from "@tauri-apps/plugin-http";
 
 // Fallback to production URL if env var is missing
 const BASE_URL = import.meta.env.VITE_API_URL || "https://nexguardapi.hdm.co.ke";
+const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+
+const tauriAdapter: AxiosAdapter = async (config) => {
+  const url = axios.getUri(config);
+  const response = await tauriFetch(url, {
+    method: config.method?.toUpperCase(),
+    headers: config.headers.toJSON() as HeadersInit,
+    body: config.data,
+  });
+  const text = await response.text();
+  let data: unknown = text;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = text;
+    }
+  }
+
+  const axiosResponse: AxiosResponse = {
+    data,
+    status: response.status,
+    statusText: response.statusText,
+    headers: AxiosHeaders.from(Object.fromEntries(response.headers.entries())),
+    config,
+  };
+
+  if (response.ok) {
+    return axiosResponse;
+  }
+
+  throw new AxiosError(
+    response.statusText,
+    AxiosError.ERR_BAD_RESPONSE,
+    config,
+    response,
+    axiosResponse
+  );
+};
 
 export const api = axios.create({
   baseURL: BASE_URL,
+  adapter: isTauri ? tauriAdapter : "xhr",
   headers: {
     "Content-Type": "application/json",
   },

@@ -7,13 +7,11 @@ use chrono::Utc;
 pub async fn init_db(db_path: &Path) -> Result<SqlitePool, sqlx::Error> {
     info!("Connecting to SQLite at {:?}", db_path);
 
-    // Create connection pool
     let pool = SqlitePoolOptions::new()
         .max_connections(5)
         .connect(&format!("sqlite:{}?mode=rwc", db_path.to_string_lossy()))
         .await?;
 
-    // 1. Quarantine Table
     sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS quarantine (
@@ -24,11 +22,8 @@ pub async fn init_db(db_path: &Path) -> Result<SqlitePool, sqlx::Error> {
             quarantined_at TEXT NOT NULL
         );
         "#
-    )
-    .execute(&pool)
-    .await?;
+    ).execute(&pool).await?;
 
-    // 2. Scan History Table
     sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS scan_history (
@@ -40,22 +35,16 @@ pub async fn init_db(db_path: &Path) -> Result<SqlitePool, sqlx::Error> {
             created_at TEXT NOT NULL
         );
         "#
-    )
-    .execute(&pool)
-    .await?;
+    ).execute(&pool).await?;
 
-    // 3. Signatures Table
     sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS signatures (
             hash TEXT PRIMARY KEY
         );
         "#
-    )
-    .execute(&pool)
-    .await?;
+    ).execute(&pool).await?;
 
-    // 4. Telemetry Queue Table (For offline events)
     sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS telemetry_queue (
@@ -66,11 +55,8 @@ pub async fn init_db(db_path: &Path) -> Result<SqlitePool, sqlx::Error> {
             created_at TEXT NOT NULL
         );
         "#
-    )
-    .execute(&pool)
-    .await?;
+    ).execute(&pool).await?;
 
-    // 5. Firewall Connection Logs Table
     sqlx::query(
         r#"
         CREATE TABLE IF NOT EXISTS connection_logs (
@@ -83,17 +69,11 @@ pub async fn init_db(db_path: &Path) -> Result<SqlitePool, sqlx::Error> {
             timestamp TEXT NOT NULL
         );
         "#
-    )
-    .execute(&pool)
-    .await?;
+    ).execute(&pool).await?;
 
     info!("SQLite database initialized successfully.");
     Ok(pool)
 }
-
-// ---------------------------------------------------------
-// QUARANTINE
-// ---------------------------------------------------------
 
 pub async fn save_quarantine_item(
     pool: &SqlitePool,
@@ -120,25 +100,21 @@ pub async fn save_quarantine_item(
 }
 
 pub async fn get_quarantine_items(pool: &SqlitePool) -> Result<Vec<serde_json::Value>, sqlx::Error> {
-    let rows = sqlx::query!(
+    let rows: Vec<(String, String, String, String)> = sqlx::query_as(
         r#"SELECT id, original_path, threat_name, quarantined_at FROM quarantine ORDER BY quarantined_at DESC"#
     )
     .fetch_all(pool)
     .await?;
 
-    let items = rows.into_iter().map(|r| serde_json::json!({
-        "id": r.id,
-        "original_path": r.original_path,
-        "threat_name": r.threat_name,
-        "quarantined_at": r.quarantined_at
+    let items = rows.into_iter().map(|(id, original_path, threat_name, quarantined_at)| serde_json::json!({
+        "id": id,
+        "original_path": original_path,
+        "threat_name": threat_name,
+        "quarantined_at": quarantined_at
     })).collect();
 
     Ok(items)
 }
-
-// ---------------------------------------------------------
-// SIGNATURES
-// ---------------------------------------------------------
 
 pub async fn save_signatures(pool: &SqlitePool, hashes: Vec<String>) -> Result<(), sqlx::Error> {
     for hash in hashes {
@@ -149,10 +125,6 @@ pub async fn save_signatures(pool: &SqlitePool, hashes: Vec<String>) -> Result<(
     }
     Ok(())
 }
-
-// ---------------------------------------------------------
-// TELEMETRY
-// ---------------------------------------------------------
 
 pub async fn queue_telemetry_event(
     pool: &SqlitePool,
@@ -179,18 +151,18 @@ pub async fn queue_telemetry_event(
 }
 
 pub async fn get_pending_telemetry(pool: &SqlitePool) -> Result<Vec<serde_json::Value>, sqlx::Error> {
-    let rows = sqlx::query!(
+    let rows: Vec<(String, String, String, String, String)> = sqlx::query_as(
         r#"SELECT id, event_type, severity, payload, created_at FROM telemetry_queue ORDER BY created_at ASC LIMIT 50"#
     )
     .fetch_all(pool)
     .await?;
 
-    let events = rows.into_iter().map(|r| serde_json::json!({
-        "id": r.id,
-        "event_type": r.event_type,
-        "severity": r.severity,
-        "details": r.payload,
-        "timestamp": r.created_at
+    let events = rows.into_iter().map(|(id, event_type, severity, payload, created_at)| serde_json::json!({
+        "id": id,
+        "event_type": event_type,
+        "severity": severity,
+        "details": payload,
+        "timestamp": created_at
     })).collect();
 
     Ok(events)
