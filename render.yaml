@@ -30,6 +30,8 @@ services:
         value: https://app.nexguard.io # (Make sure this is correct)
       - key: ADMIN_URL
         value: https://admin.hdm.co.ke
+      - key: CORS_ORIGINS
+        value: http://localhost:1420,http://tauri.localhost,tauri://localhost,http://localhost:3000,http://localhost:3001,https://nexguard.hdm.co.ke,https://admin.hdm.co.ke
       
       # --- DATABASE (Neon) ---
       - key: DATABASE_URL

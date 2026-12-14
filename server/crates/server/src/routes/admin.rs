@@ -86,8 +86,11 @@ pub async fn get_health(
     let mpesa_ok = std::env::var("MPESA_CONSUMER_KEY").is_ok();
     let hdm_ok = std::env::var("HDM_API_KEY").is_ok();
 
-    let client_url = if state.config.client_url.is_empty() { "http://localhost:3000".to_string() } else { state.config.client_url.clone() };
-    let admin_url = if state.config.admin_url.is_empty() { "http://localhost:3001".to_string() } else { state.config.admin_url.clone() };
+    let cors_origins = state.config.cors_origins
+        .split(',')
+        .map(str::trim)
+        .filter(|origin| !origin.is_empty())
+        .collect::<Vec<_>>();
     
     // --- FIX: Use APP_BASE_URL from env ---
     let app_url = std::env::var("APP_BASE_URL").unwrap_or_else(|_| format!("http://localhost:{}", state.config.port));
@@ -131,7 +134,7 @@ pub async fn get_health(
             },
             "stripe": { "status": if stripe_ok { "configured" } else { "missing" } },
             "mpesa": { "status": if mpesa_ok { "configured" } else { "missing" }, "tillNumber": std::env::var("MPESA_TILL_NUMBER").unwrap_or_default() },
-            "cors": { "status": "up", "origins": [client_url, admin_url] }
+            "cors": { "status": "up", "origins": cors_origins }
         },
         "stats": {
             "users": users_count,
