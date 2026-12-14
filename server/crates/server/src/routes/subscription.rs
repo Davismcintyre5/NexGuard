@@ -41,7 +41,17 @@ pub async fn get_status(
                 })),
             )
         }
-        Ok(None) => (StatusCode::NOT_FOUND, Json(json!({"error": "No subscription found"}))),
+        Ok(None) => (
+            StatusCode::OK,
+            Json(json!({
+                "status": "free",
+                "trial_expires_at": null,
+                "days_remaining": 0,
+                "provider": null,
+                "plan_id": null,
+                "plan_name": "Free"
+            }))
+        ),
         Err(error) => {
             tracing::error!("Failed to load subscription status: {}", error);
             (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": "Database error"})))
