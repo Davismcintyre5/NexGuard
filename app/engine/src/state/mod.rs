@@ -26,6 +26,7 @@ pub struct EngineState {
     
     pub av_enabled: bool,
     pub firewall_enabled: bool,
+    pub firewall_profile: String,
     pub vpn_connected: bool,
     
     pub scan_state: Arc<RwLock<ScanState>>,
@@ -53,7 +54,8 @@ impl EngineState {
             db,
             ipc_token: Some(ipc_token),
             av_enabled: true,
-            firewall_enabled: true,
+            firewall_enabled: false,
+            firewall_profile: "home".into(),
             vpn_connected: false,
             scan_state: Arc::new(RwLock::new(ScanState::default())),
         })

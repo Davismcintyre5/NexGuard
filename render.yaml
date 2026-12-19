@@ -47,13 +47,13 @@ services:
       - key: HDM_API_URL
         value: https://bridgeapi.hdm.co.ke/api
       - key: HDM_FROM_EMAIL
-        value: notifications@nexguard.io
+        value: hdmtechlimited@gmail.com
       - key: HDM_FROM_NAME
         value: NexGuard
       - key: HDM_SMS_ENABLED
         value: "false"
       - key: HDM_SENDER_ID
-        value: NexGuard
+        value: 
       
       # --- STRIPE ---
       - key: STRIPE_SECRET_KEY

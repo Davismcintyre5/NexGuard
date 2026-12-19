@@ -1,9 +1,7 @@
 import { useState } from "react";
-import { useVpn } from "../../hooks/useVpn";
 import { Badge } from "../ui/Badge";
 
 export function VpnServerList() {
-  const { connect } = useVpn();
   const [servers] = useState([
     { id: "1", name: "Kenya - Nairobi", country: "Kenya", latency: 12 },
     { id: "2", name: "US - New York", country: "USA", latency: 180 },

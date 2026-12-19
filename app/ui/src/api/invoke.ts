@@ -53,15 +53,15 @@ export const EngineAPI = {
     last_threats: number;
   }>("get_scan_status"),
   
-  toggleAV: (enabled: boolean) => 
-    callEngine<{ av_enabled: boolean }>("toggle_av"),
+  toggleAV: (enabled: boolean) =>
+    callEngine<{ av_enabled: boolean }>("toggle_av", { enabled }),
 
   getQuarantine: () => 
     callEngine<{ items: any[] }>("get_quarantine"),
 
   // Firewall
-  toggleFirewall: (enabled: boolean) => 
-    callEngine<{ firewall_enabled: boolean }>("toggle_firewall"),
+  toggleFirewall: (enabled: boolean) =>
+    callEngine<{ firewall_enabled: boolean }>("toggle_firewall", { enabled }),
 
   setFirewallProfile: (profile: "home" | "public" | "custom") => 
     callEngine<{ profile: string }>("set_firewall_profile", { profile }),

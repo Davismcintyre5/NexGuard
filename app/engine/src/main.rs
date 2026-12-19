@@ -19,9 +19,16 @@ use tokio::sync::RwLock;
 
 #[tokio::main]
 async fn main() {
-    // 1. Initialize Tracing (Console + File)
-    let file_appender = tracing_appender::rolling::daily("./logs", "nexguard-engine.log");
-    let (non_blocking, _guard) = tracing_appender::non_blocking(file_appender);
+    // 1. Initialize Tracing (Console + File in %LOCALAPPDATA%\NexGuard\logs)
+    let log_dir = dirs::data_local_dir()
+        .unwrap_or_else(|| std::path::PathBuf::from("."))
+        .join("NexGuard")
+        .join("logs");
+
+    let _ = std::fs::create_dir_all(&log_dir);
+
+    let file_appender = tracing_appender::rolling::daily(&log_dir, "nexguard-engine.log");
+    let (non_blocking, guard) = tracing_appender::non_blocking(file_appender);
 
     tracing_subscriber::registry()
         .with(tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()))
@@ -40,6 +47,7 @@ async fn main() {
                 } else {
                     println!("✅ Service installed successfully.");
                 }
+                drop(guard);
                 return;
             }
             "--uninstall" => {
@@ -49,6 +57,7 @@ async fn main() {
                 } else {
                     println!("✅ Service uninstalled successfully.");
                 }
+                drop(guard);
                 return;
             }
             _ => {}
@@ -68,6 +77,20 @@ async fn main() {
             std::process::exit(1);
         }
     };
+
+    {
+        let mut state = state.write().await;
+        match crate::firewall::apply_profile(&state.firewall_profile) {
+            Ok(_) => {
+                state.firewall_enabled = true;
+                info!("Windows firewall profile '{}' applied.", state.firewall_profile);
+            }
+            Err(e) => {
+                state.firewall_enabled = false;
+                error!("Failed to apply initial firewall profile: {}", e);
+            }
+        }
+    }
 
     // 5. Spawn Background Tasks
     let state_clone_telemetry = Arc::clone(&state);
@@ -100,4 +123,7 @@ async fn main() {
         error!("IPC Server crashed: {}", e);
         std::process::exit(1);
     }
+
+    // Keep the file logging guard alive for the duration of the process
+    drop(guard);
 }

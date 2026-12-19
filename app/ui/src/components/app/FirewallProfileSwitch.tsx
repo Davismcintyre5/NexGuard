@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { EngineAPI } from "../../api/invoke";
-import { Home, Shield, Globe } from "lucide-react";
+import { useToast } from "../../context/ToastContext";
+import { Home, Globe } from "lucide-react";
 
 export function FirewallProfileSwitch() {
   const [profile, setProfile] = useState<"home" | "public" | "custom">("home");
+  const { toast } = useToast();
 
   const handleSwitch = async (newProfile: typeof profile) => {
     try {
       await EngineAPI.setFirewallProfile(newProfile);
       setProfile(newProfile);
-    } catch (err) {
-      console.error(err);
+    } catch (err: any) {
+      toast(err.message || "Failed to apply firewall profile", "error");
     }
   };
 

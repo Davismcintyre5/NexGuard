@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { api } from "../api/axios";
+import React, { createContext, useContext, useState } from "react";
 
 interface User {
   id: string;

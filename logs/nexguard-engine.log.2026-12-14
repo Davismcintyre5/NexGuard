@@ -1,0 +1,240 @@
+[2m2026-12-14T15:56:01.088662Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Starting NexGuard Engine Daemon...
+[2m2026-12-14T15:56:01.199895Z[0m [32m INFO[0m [2mnexguard_engine::state[0m[2m:[0m Initializing Engine State...
+[2m2026-12-14T15:56:01.200322Z[0m [32m INFO[0m [2mnexguard_engine::state::store[0m[2m:[0m Connecting to SQLite at "C:\\Users\\HDM\\AppData\\Local\\NexGuard\\engine.db"
+[2m2026-12-14T15:56:01.303893Z[0m [32m INFO[0m [2mnexguard_engine::state::store[0m[2m:[0m SQLite database initialized successfully.
+[2m2026-12-14T15:56:01.306461Z[0m [32m INFO[0m [2mnexguard_engine::state::keychain[0m[2m:[0m IPC token loaded from OS Keychain.
+[2m2026-12-14T15:56:01.307754Z[0m [32m INFO[0m [2mnexguard_engine::state[0m[2m:[0m Engine State initialized successfully.
+[2m2026-12-14T15:56:01.307976Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T15:56:51.986703Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m NexGuard firewall rules applied.
+[2m2026-12-14T15:56:51.988582Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Windows firewall profile 'home' applied.
+[2m2026-12-14T15:56:51.988805Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Starting IPC Server on \\.\pipe\nexguard-engine
+[2m2026-12-14T15:56:51.988981Z[0m [32m INFO[0m [2mnexguard_engine::telemetry::queue[0m[2m:[0m Starting Telemetry Queue Worker (Interval: 5 minutes)...
+[2m2026-12-14T15:56:51.989109Z[0m [32m INFO[0m [2mnexguard_engine::ipc::server[0m[2m:[0m Listening on Named Pipe: \\.\pipe\nexguard-engine
+[2m2026-12-14T15:56:51.990135Z[0m [32m INFO[0m [2mnexguard_engine::feed::manifest[0m[2m:[0m Fetching latest feed manifest from https://nexguardapi.hdm.co.ke
+[2m2026-12-14T16:06:02.421944Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Starting NexGuard Engine Daemon...
+[2m2026-12-14T16:06:02.500073Z[0m [32m INFO[0m [2mnexguard_engine::state[0m[2m:[0m Initializing Engine State...
+[2m2026-12-14T16:06:02.501843Z[0m [32m INFO[0m [2mnexguard_engine::state::store[0m[2m:[0m Connecting to SQLite at "C:\\Users\\HDM\\AppData\\Local\\NexGuard\\engine.db"
+[2m2026-12-14T16:06:02.693088Z[0m [32m INFO[0m [2mnexguard_engine::state::store[0m[2m:[0m SQLite database initialized successfully.
+[2m2026-12-14T16:06:02.822512Z[0m [32m INFO[0m [2mnexguard_engine::state::keychain[0m[2m:[0m IPC token loaded from OS Keychain.
+[2m2026-12-14T16:06:02.942835Z[0m [32m INFO[0m [2mnexguard_engine::state[0m[2m:[0m Engine State initialized successfully.
+[2m2026-12-14T16:06:03.010013Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:08:07.623664Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m NexGuard firewall rules applied with elevation.
+[2m2026-12-14T16:08:07.628798Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Windows firewall profile 'home' applied.
+[2m2026-12-14T16:08:07.629162Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Starting IPC Server on \\.\pipe\nexguard-engine
+[2m2026-12-14T16:08:07.629407Z[0m [32m INFO[0m [2mnexguard_engine::telemetry::queue[0m[2m:[0m Starting Telemetry Queue Worker (Interval: 5 minutes)...
+[2m2026-12-14T16:08:07.629637Z[0m [32m INFO[0m [2mnexguard_engine::ipc::server[0m[2m:[0m Listening on Named Pipe: \\.\pipe\nexguard-engine
+[2m2026-12-14T16:08:07.679438Z[0m [32m INFO[0m [2mnexguard_engine::feed::manifest[0m[2m:[0m Fetching latest feed manifest from https://nexguardapi.hdm.co.ke
+[2m2026-12-14T16:10:00.335057Z[0m [33m WARN[0m [2mnexguard_engine::ipc::auth[0m[2m:[0m IPC request rejected: Invalid token
+[2m2026-12-14T16:11:30.591469Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:22.170745Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:23.322911Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:28.243110Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:33.270828Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:38.242653Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:43.236396Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:48.232372Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:53.245914Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:19:58.244909Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:03.241084Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:08.234918Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:13.244077Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:18.234715Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:23.247943Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:28.241210Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:33.234769Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:38.242868Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:43.247251Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:48.245256Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:53.255129Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:20:58.250856Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:03.260343Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:08.244587Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:13.239943Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:18.256064Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:23.262657Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:28.253568Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:33.257799Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:38.255242Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:43.268125Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:48.257221Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:53.252253Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:21:58.249459Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:03.249984Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:08.246775Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:13.264206Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:18.245688Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:23.251287Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:28.236513Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:33.248695Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:38.248439Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:43.248512Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:48.233901Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:53.250719Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:22:58.251873Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:03.239725Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:08.232117Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:13.238203Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:18.259216Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:23.250043Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:28.246082Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:33.240138Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:38.245070Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:43.238699Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:48.246120Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:53.239839Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:23:58.254414Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:03.239970Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:08.250067Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:13.244319Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:18.236588Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:23.245949Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:28.234353Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:33.241572Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:38.239865Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:43.233229Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:48.237713Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:53.242946Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:24:58.248612Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:03.244458Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:08.237754Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:13.234979Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:18.239781Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:23.247076Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:28.233291Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:33.247707Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:38.241212Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:43.253732Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:48.251132Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:53.238956Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:25:58.247397Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:03.260885Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:08.248890Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:13.240594Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:18.251016Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:23.238132Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:28.244749Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:33.255010Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:38.240374Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:43.245076Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:48.238220Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:53.248071Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:26:58.243013Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:03.248962Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:08.232543Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:13.248223Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:18.242679Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:23.241883Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:28.245883Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:33.245850Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:38.239251Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:43.249476Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:48.253638Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:53.239424Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:27:58.246441Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:03.233801Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:08.264798Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:09.105307Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:28:09.107855Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:28:21.550930Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:23.278027Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:28.245395Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:33.244461Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:38.251918Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:43.233212Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:48.234937Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:50.616203Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:28:50.616970Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:28:58.991909Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:28:58.995554Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:03.244732Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:08.250466Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:13.256730Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:18.257684Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:23.242850Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:28.250015Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:33.247238Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:38.251947Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:43.245379Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:48.250721Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:53.257830Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:29:58.242938Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:03.248641Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:08.245157Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:13.260037Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:18.241910Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:23.263248Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:28.251949Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:33.240453Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:38.255650Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:43.249771Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:48.249747Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:53.249568Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:30:58.254676Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:03.250040Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:08.246425Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:13.249371Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:18.261083Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:23.248803Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:28.251005Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:33.257986Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:38.249016Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:43.250880Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:48.251089Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:53.254226Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:31:58.248761Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:03.249964Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:08.247281Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:13.249805Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:18.239329Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:23.245206Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:28.251584Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:33.244822Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:38.252141Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:43.244714Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:48.248386Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:53.253696Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:32:58.247379Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:03.238464Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:08.241453Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:13.235432Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:18.243316Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:22.888431Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:33:22.888773Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:33:44.619198Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:44.628464Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:44.634741Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:44.636721Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:44.640799Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:48.251260Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:53.238509Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:33:55.743009Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:33:55.743246Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:34:03.810581Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:03.839865Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:06.857021Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:34:06.863840Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:34:15.637337Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m NexGuard firewall rules applied with elevation.
+[2m2026-12-14T16:34:15.898217Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:34:16.011671Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:34:32.903792Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:32.987824Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:33.077583Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:33.139501Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:33.212209Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:34:33.373378Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: get_status
+[2m2026-12-14T16:40:51.491700Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Starting NexGuard Engine Daemon...
+[2m2026-12-14T16:40:51.522583Z[0m [32m INFO[0m [2mnexguard_engine::state[0m[2m:[0m Initializing Engine State...
+[2m2026-12-14T16:40:51.522844Z[0m [32m INFO[0m [2mnexguard_engine::state::store[0m[2m:[0m Connecting to SQLite at "C:\\Users\\HDM\\AppData\\Local\\NexGuard\\engine.db"
+[2m2026-12-14T16:40:51.659517Z[0m [32m INFO[0m [2mnexguard_engine::state::store[0m[2m:[0m SQLite database initialized successfully.
+[2m2026-12-14T16:40:51.670760Z[0m [32m INFO[0m [2mnexguard_engine::state::keychain[0m[2m:[0m IPC token loaded from OS Keychain.
+[2m2026-12-14T16:40:51.674888Z[0m [32m INFO[0m [2mnexguard_engine::state[0m[2m:[0m Engine State initialized successfully.
+[2m2026-12-14T16:40:51.675112Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:41:29.075953Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m NexGuard firewall rules applied with elevation.
+[2m2026-12-14T16:41:29.083045Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Windows firewall profile 'home' applied.
+[2m2026-12-14T16:41:29.105564Z[0m [32m INFO[0m [2mnexguard_engine[0m[2m:[0m Starting IPC Server on \\.\pipe\nexguard-engine
+[2m2026-12-14T16:41:29.124777Z[0m [32m INFO[0m [2mnexguard_engine::telemetry::queue[0m[2m:[0m Starting Telemetry Queue Worker (Interval: 5 minutes)...
+[2m2026-12-14T16:41:29.126844Z[0m [32m INFO[0m [2mnexguard_engine::feed::manifest[0m[2m:[0m Fetching latest feed manifest from https://nexguardapi.hdm.co.ke
+[2m2026-12-14T16:41:29.132921Z[0m [32m INFO[0m [2mnexguard_engine::ipc::server[0m[2m:[0m Listening on Named Pipe: \\.\pipe\nexguard-engine
+[2m2026-12-14T16:43:01.657661Z[0m [32m INFO[0m [2mnexguard_engine::ipc::handlers[0m[2m:[0m IPC Command received: set_firewall_profile
+[2m2026-12-14T16:43:01.659729Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m Applying Windows Firewall rules via netsh...
+[2m2026-12-14T16:43:27.209301Z[0m [32m INFO[0m [2mnexguard_engine::firewall::os::windows[0m[2m:[0m NexGuard firewall rules applied with elevation.

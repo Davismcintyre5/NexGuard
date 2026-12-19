@@ -119,7 +119,20 @@ pub async fn handle_request(req: IpcRequest, state: &mut EngineState) -> IpcResp
         }
 
         "toggle_firewall" => {
-            state.firewall_enabled = !state.firewall_enabled;
+            let payload = req.payload.clone().unwrap_or(json!({}));
+            let enabled = payload["enabled"].as_bool().unwrap_or(!state.firewall_enabled);
+
+            let result = if enabled {
+                crate::firewall::apply_profile(&state.firewall_profile)
+            } else {
+                crate::firewall::os::reset_os_rules()
+            };
+
+            if let Err(e) = result {
+                return IpcResponse::error(id, format!("Failed to update firewall: {}", e));
+            }
+
+            state.firewall_enabled = enabled;
             IpcResponse::success(id, json!({"firewall_enabled": state.firewall_enabled}))
         }
 
@@ -152,7 +165,14 @@ pub async fn handle_request(req: IpcRequest, state: &mut EngineState) -> IpcResp
         "set_firewall_profile" => {
             let payload = req.payload.clone().unwrap_or(json!({}));
             let profile = payload["profile"].as_str().unwrap_or("home");
-            IpcResponse::success(id, json!({"profile": profile}))
+
+            if let Err(e) = crate::firewall::apply_profile(profile) {
+                return IpcResponse::error(id, format!("Failed to apply firewall profile: {}", e));
+            }
+
+            state.firewall_profile = profile.to_string();
+            state.firewall_enabled = true;
+            IpcResponse::success(id, json!({"profile": profile, "firewall_enabled": true}))
         }
 
         "get_active_connections" => {

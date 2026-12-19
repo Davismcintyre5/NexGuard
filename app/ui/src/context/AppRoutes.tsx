@@ -1,6 +1,6 @@
 import { HashRouter, Routes, Route } from "react-router-dom";
-import { PublicRoutes } from "./PublicRoutes";
-import { ProtectedRoutes } from "./ProtectedRoutes";
+import { PublicRoutes } from "../routes/PublicRoutes";
+import { ProtectedRoutes } from "../routes/ProtectedRoutes";
 
 export function AppRoutes() {
   return (

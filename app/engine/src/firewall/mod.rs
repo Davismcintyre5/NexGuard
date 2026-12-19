@@ -6,6 +6,17 @@ pub mod log;
 
 use serde::{Deserialize, Serialize};
 
+pub fn apply_profile(profile: &str) -> Result<(), String> {
+    let rules = match profile {
+        "home" => profiles::ProfileType::Home.get_rules(),
+        "public" => profiles::ProfileType::Public.get_rules(),
+        "custom" => profiles::ProfileType::Custom.get_rules(),
+        _ => return Err(format!("Unknown firewall profile: {}", profile)),
+    };
+
+    os::apply_os_rules(&rules)
+}
+
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum FirewallProfile {

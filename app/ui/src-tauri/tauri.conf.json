@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "identifier": "ke.co.hdm.nexguard",
   "build": {
-    "beforeBuildCommand": "cd ../ui && npm run build",
-    "frontendDist": "../dist"
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "cd ui && npm run build",
+    "frontendDist": "../../ui/dist"
   },
   "app": {
     "windows": [
@@ -33,8 +34,8 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "resources": [
-      "../../target/release/nexguard-engine.exe"
+    "externalBin": [
+      "binaries/nexguard-engine"
     ],
     "publisher": "HDM",
     "copyright": "Copyright © 2026 HDM",
