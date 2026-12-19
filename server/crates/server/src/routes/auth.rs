@@ -183,6 +183,15 @@ pub async fn verify_email(
         return (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": "Database error"})));
     }
 
+    let user = match users::find_by_id(&state.db, token_data.claims.sub).await {
+        Ok(Some(user)) => user,
+        Ok(None) => return (StatusCode::NOT_FOUND, Json(json!({"error": "User not found"}))),
+        Err(e) => {
+            tracing::error!("DB error loading verified user: {}", e);
+            return (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": "Database error"})));
+        }
+    };
+
     let trial_days = match settings::get_settings(&state.db).await {
         Ok(s) => s.trial_length_days as i64,
         Err(_) => 14,
@@ -191,7 +200,7 @@ pub async fn verify_email(
     let _ = SubscriptionService::start_trial(
         &state.db, 
         token_data.claims.sub, 
-        "user@email.com",
+        &user.email,
         trial_days, 
         &state.config.client_url
     ).await;
