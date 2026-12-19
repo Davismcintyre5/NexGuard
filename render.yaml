@@ -27,7 +27,7 @@ services:
       
       # --- CORS / FRONTEND URLS ---
       - key: CLIENT_URL
-        value: https://app.nexguard.io # (Make sure this is correct)
+        value: https://nexguard.hdm.co.ke # (Make sure this is correct)
       - key: ADMIN_URL
         value: https://admin.hdm.co.ke
       - key: CORS_ORIGINS
